@@ -1026,6 +1026,24 @@ const Game = ({ onDisconnect, connection, settings, hostedGameId, peer }) => {
                 </div>
             </header>
 
+            {/* BETA DIAGNOSTIC PANEL */}
+            <div style={{
+                position: 'fixed',
+                top: '50px',
+                left: '10px',
+                background: 'rgba(0,0,0,0.7)',
+                color: '#4ade80',
+                padding: '5px 10px',
+                borderRadius: '4px',
+                fontSize: '0.65rem',
+                zIndex: 3000,
+                pointerEvents: 'none',
+                fontFamily: 'monospace',
+                border: '1px solid #4ade80'
+            }}>
+                DEV BETA | P2P: {connection ? 'CONECTADO' : 'BUSCANDO'} | TURN: {game.turn()}
+            </div>
+
             {/* CALL REQUEST ALERT */}
             {callStatus === 'incoming' && (
                 <div style={{
